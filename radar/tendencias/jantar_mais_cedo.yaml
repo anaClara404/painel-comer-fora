@@ -1,0 +1,25 @@
+id: jantar_mais_cedo
+nome: Jantar mais cedo
+descricao: >
+  O horário de sair para comer está migrando para mais cedo: happy hour logo
+  depois do expediente, jantar entre 18h e 19h, preferência por voltar cedo
+  para casa por segurança, sono, trânsito ou custo.
+por_que_importa: >
+  O fim de tarde é horário ocioso para muitos restaurantes. Se a demanda está
+  migrando para lá, há espaço para reserva e promoção em horário que hoje sobra.
+termos:
+  padrao:
+    - '"jantar mais cedo"'
+    - '"jantar cedo"'
+    - '"happy hour"'
+    - '"early dinner"'
+    - '"early bird"'
+  openalex:
+    - '"early dinner"'
+    - '"dinner time"'
+    - '"meal timing"'
+    - '"horário das refeições"'
+  # Wikipédia: título exato do verbete na pt.wikipedia (não é busca).
+  wikipedia:
+    - Happy hour
+fontes: [mediacloud, openalex, rss, wikipedia]

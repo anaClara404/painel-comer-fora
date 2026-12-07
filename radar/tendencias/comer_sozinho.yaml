@@ -1,0 +1,23 @@
+id: comer_sozinho
+nome: Comer sozinho, sem constrangimento
+descricao: >
+  Cresce o número de pessoas que saem para comer sozinhas por escolha — almoço
+  de dia útil, jantar depois do trabalho, experiência gastronômica individual —
+  e a ideia de que comer sozinho em público deixou de ser estranho.
+por_que_importa: >
+  Mesa de 1 é demanda que o salão não costuma disputar: balcão e mesas pequenas
+  ficam ociosos, e quem vai sozinho decide rápido e gira rápido.
+termos:
+  padrao:
+    - '"comer sozinho"'
+    - '"almoçar sozinho"'
+    - '"jantar sozinho"'
+    - '"jantar sozinha"'
+    - '"restaurante sozinho"'
+    - '"solo dining"'
+  openalex:
+    - '"solo dining"'
+    - '"eating alone"'
+    - '"dining alone"'
+    - '"comer sozinho"'
+fontes: [mediacloud, openalex, rss]

@@ -1,0 +1,18 @@
+# Feeds RSS de veículos brasileiros. Todos responderam com itens em 05/12/2026.
+# Para acrescentar: confira que o feed devolve <item> e que o veículo cobre
+# comida, consumo, cidade ou negócios.
+feeds:
+  - veiculo: Folha — Comida
+    url: https://feeds.folha.uol.com.br/comida/rss091.xml
+  - veiculo: Folha — Mercado
+    url: https://feeds.folha.uol.com.br/mercado/rss091.xml
+  - veiculo: g1
+    url: https://g1.globo.com/rss/g1/
+  - veiculo: Veja SP
+    url: https://vejasp.abril.com.br/feed/
+  - veiculo: CNN Brasil
+    url: https://www.cnnbrasil.com.br/feed/
+  - veiculo: Exame
+    url: https://exame.com/feed/
+  - veiculo: Mercado & Consumo
+    url: https://www.mercadoeconsumo.com.br/feed/

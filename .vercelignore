@@ -1,0 +1,15 @@
+# Na Vercel só entram o front (public/), a função (api/) e o pacote que ela importa.
+data/
+tests/
+docs/
+.github/
+venv/
+.venv/
+requirements-pipeline.txt
+radar/collectors/
+radar/classify/
+radar/narrativa/
+radar/series/
+radar/publish/
+radar/llm/
+radar/pipeline.py

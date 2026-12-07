@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "gerado_em": "2026-12-05T12:00:00+00:00",
+    "exemplo": true,
+    "janela": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"],
+    "versao_prompt": "2026-12-05.1",
+    "versao_rubrica": "2026-12-05.1",
+    "modelo_ia2": ["exemplo"],
+    "contexto": {
+      "ipca_fora_do_domicilio": {
+        "fonte": "exemplo — o valor real vem do IBGE/SIDRA na rodada",
+        "indicadores": {
+          "alimentacao_fora_do_domicilio": { "serie": {}, "acumulado_12m": 6.2 }
+        }
+      },
+      "pms_alimentacao": {
+        "fonte": "exemplo — o valor real vem do IBGE/SIDRA na rodada",
+        "mes_referencia": "2026-09",
+        "acumulado_12m": 3.2,
+        "serie_vs_ano_anterior": {}
+      }
+    }
+  },
+  "acoes": [
+    {
+      "id": 1,
+      "tendencia_id": "jantar_mais_cedo",
+      "decisao": "acompanhar",
+      "experimento": null,
+      "comentario": "Exemplo: esperar mais um mês de série antes de testar.",
+      "responsavel": "Growth",
+      "criado_em": "2026-12-01T14:00:00+00:00",
+      "resultados": []
+    }
+  ],
+  "tendencias": [
+    {
+      "id": "comer_sozinho",
+      "nome": "Comer sozinho, sem constrangimento",
+      "descricao": "Cresce o número de pessoas que saem para comer sozinhas por escolha — almoço de dia útil, jantar depois do trabalho, experiência gastronômica individual.",
+      "status": "publicado",
+      "tamanho": 62.0,
+      "aceleracao": 38.5,
+      "series": {},
+      "evidencias": [
+        { "id": "E1", "fonte": "rss", "titulo": "[exemplo] Matéria sobre restaurantes que criam balcão para quem almoça sozinho", "url": "#", "data": "2026-11-12" },
+        { "id": "E2", "fonte": "mediacloud", "titulo": "[exemplo] Reportagem sobre jantar sozinho como momento de autocuidado", "url": "#", "data": "2026-10-28" },
+        { "id": "E3", "fonte": "openalex", "titulo": "[exemplo] Artigo acadêmico sobre solo dining e estigma social", "url": "#", "data": "2026-06-03" },
+        { "id": "E4", "fonte": "rss", "titulo": "[exemplo] Matéria sobre fila de espera desencorajar quem vai sozinho", "url": "#", "data": "2026-11-20" }
+      ],
+      "jogadas": {
+        "frase_produto": "Quem sai para comer sozinho quer garantia de lugar e de boa recepção — e ocupa o balcão que fica vazio no almoço.",
+        "etapas": [
+          { "etapa": "descoberta", "intensidade": "alta", "porque": "A pessoa não sabe quais lugares recebem bem quem vai sozinho e desiste antes de sair.", "evidencias": ["E2", "E3"] },
+          { "etapa": "reserva", "intensidade": "media", "porque": "Reserva costuma ser pensada para grupos; mesa de 1 raramente aparece como opção.", "evidencias": ["E1", "E4"] }
+        ],
+        "usuario": {
+          "quem": "Profissionais que almoçam sozinhos em dia útil e pessoas que jantam sozinhas por escolha",
+          "dor_ou_desejo": "Quer comer bem sem esperar mesa grande e sem se sentir deslocado no salão.",
+          "evidencias": ["E2", "E4"]
+        },
+        "restaurante": {
+          "perfil": "Restaurantes com balcão ou mesas de 2, em região de escritórios",
+          "oportunidade": "Ocupar lugares ociosos do almoço com cliente que decide rápido e gira mesa rápido.",
+          "barreira": "Receio de que mesa de 1 ocupe lugar de grupo no horário de pico.",
+          "evidencias": ["E1"]
+        },
+        "experimentos": [
+          {
+            "titulo": "Filtro 'Bom para ir sozinho'",
+            "hipotese": "Se o app destacar restaurantes bons para ir sozinho, então mais pessoas reservam mesa de 1, porque a dúvida sobre a recepção some na descoberta.",
+            "lado": "ambos",
+            "etapa": "descoberta",
+            "funcionalidade": "descoberta_no_app",
+            "mecanica": "Selo e filtro na busca do Comer Fora para restaurantes que aceitam reserva de 1 lugar no balcão.",
+            "piloto": "50 restaurantes de região de escritórios em São Paulo",
+            "duracao_semanas": 4,
+            "metrica_principal": { "nome": "Reservas de 1 pessoa por semana", "definicao": "Reservas com 1 pessoa nos restaurantes do piloto, por semana, contra as 4 semanas anteriores.", "direcao": "aumentar" },
+            "metricas_guarda": [ { "nome": "No-show", "definicao": "Reservas sem comparecimento / reservas totais no piloto.", "direcao": "reduzir" } ],
+            "esforco": "baixo"
+          }
+        ],
+        "riscos_de_leitura": [
+          "A cobertura de imprensa é concentrada em capitais; pode não valer fora delas.",
+          "Parte das evidências é estrangeira (solo dining); o estigma pode ser diferente no Brasil."
+        ],
+        "confianca": "media",
+        "justificativa_confianca": "Três fontes diferentes apontam na mesma direção, mas a série brasileira ainda é curta."
+      },
+      "erros": []
+    },
+    {
+      "id": "jantar_mais_cedo",
+      "nome": "Jantar mais cedo",
+      "descricao": "O horário de sair para comer está migrando para mais cedo: happy hour logo depois do expediente e jantar entre 18h e 19h.",
+      "status": "publicado",
+      "tamanho": 81.0,
+      "aceleracao": 12.0,
+      "series": {},
+      "evidencias": [
+        { "id": "E1", "fonte": "mediacloud", "titulo": "[exemplo] Reportagem sobre happy hour começando às 17h", "url": "#", "data": "2026-11-02" },
+        { "id": "E2", "fonte": "rss", "titulo": "[exemplo] Matéria sobre restaurantes que antecipam o jantar", "url": "#", "data": "2026-10-15" },
+        { "id": "E3", "fonte": "openalex", "titulo": "[exemplo] Estudo sobre horário das refeições e sono", "url": "#", "data": "2026-04-22" }
+      ],
+      "jogadas": {
+        "frase_produto": "O jantar está começando mais cedo — o fim de tarde, que hoje sobra no salão, vira horário a disputar.",
+        "etapas": [
+          { "etapa": "reserva", "intensidade": "alta", "porque": "Quem janta cedo planeja a saída ainda no trabalho e quer garantir a mesa antes.", "evidencias": ["E1", "E2"] },
+          { "etapa": "descoberta", "intensidade": "media", "porque": "Promoção de fim de tarde é o gatilho para escolher onde ir.", "evidencias": ["E2"] }
+        ],
+        "usuario": {
+          "quem": "Quem sai do trabalho e prefere voltar cedo para casa",
+          "dor_ou_desejo": "Quer jantar fora sem chegar tarde em casa e sem pegar o salão lotado.",
+          "evidencias": ["E1", "E3"]
+        },
+        "restaurante": {
+          "perfil": "Restaurantes de jantar com salão vazio entre 17h e 19h",
+          "oportunidade": "Encher o horário ocioso sem disputar o pico das 20h.",
+          "barreira": "Abrir a cozinha mais cedo tem custo de equipe.",
+          "evidencias": ["E2"]
+        },
+        "experimentos": [
+          {
+            "titulo": "Benefício para reserva até as 19h",
+            "hipotese": "Se reservas até as 19h ganharem benefício, então a ocupação no fim de tarde sobe, porque o incentivo antecipa uma saída que já estava migrando para mais cedo.",
+            "lado": "ambos",
+            "etapa": "reserva",
+            "funcionalidade": "beneficios",
+            "mecanica": "Benefício exclusivo no Comer Fora para reservas entre 17h e 19h em dias úteis.",
+            "piloto": "30 restaurantes de jantar em duas regiões de São Paulo",
+            "duracao_semanas": 6,
+            "metrica_principal": { "nome": "Reservas entre 17h e 19h", "definicao": "Reservas no intervalo por restaurante do piloto, por semana, contra grupo de controle.", "direcao": "aumentar" },
+            "metricas_guarda": [ { "nome": "Reservas após as 20h", "definicao": "Reservas no pico, para checar se o benefício só deslocou demanda.", "direcao": "aumentar" } ],
+            "esforco": "baixo"
+          }
+        ],
+        "riscos_de_leitura": [ "Pode ser efeito de calendário (horário de verão, férias) e não mudança de hábito." ],
+        "confianca": "media",
+        "justificativa_confianca": "A direção aparece em imprensa e ciência, mas a aceleração é moderada."
+      },
+      "erros": []
+    },
+    {
+      "id": "comer_na_rua",
+      "nome": "Comer na rua — calçada, food truck e feira gastronômica",
+      "descricao": "Exemplo de tendência bloqueada: não aparece no painel, só em /api/health.",
+      "status": "bloqueado",
+      "tamanho": null,
+      "aceleracao": null,
+      "series": {},
+      "evidencias": [],
+      "jogadas": null,
+      "erros": ["só 2 evidências aprovadas; mínimo 3"]
+    }
+  ]
+}

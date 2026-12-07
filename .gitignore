@@ -1,0 +1,22 @@
+# Segredos
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# data/ é refeito pelo pipeline — EXCETO o acervo de RSS, que é a memória
+# da fonte (o RSS só mostra os últimos itens; sem acervo não há série).
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/rss/
+data/raw/rss/*
+!data/raw/rss/acervo.jsonl
+
+.vercel

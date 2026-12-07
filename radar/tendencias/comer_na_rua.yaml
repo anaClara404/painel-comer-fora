@@ -1,0 +1,32 @@
+id: comer_na_rua
+nome: Comer na rua — calçada, food truck e feira gastronômica
+descricao: >
+  As cidades estão abrindo espaço para comer ao ar livre: mesas na calçada,
+  parklets, food trucks e feiras gastronômicas regulamentadas pelas
+  prefeituras. Comer fora passa a ser também ocupar a rua.
+por_que_importa: >
+  Restaurante com mesa na calçada ganha lugares sem reformar o salão, e feiras
+  e food trucks são restaurantes que ainda não estão no Comer Fora. Os diários
+  oficiais mostram onde as prefeituras estão liberando isso — antes da mídia.
+termos:
+  padrao:
+    - '"mesas na calçada"'
+    - '"food truck"'
+    - '"feira gastronômica"'
+    - '"parklet"'
+  # Diário oficial: linguagem de ato administrativo, não de matéria.
+  queridodiario:
+    - '"food truck"'
+    - '"feira gastronômica"'
+    - '"mesas e cadeiras" "passeio público"'
+    - '"parklet"'
+  openalex:
+    - '"street food"'
+    - '"food truck"'
+    - '"comida de rua"'
+    - '"sidewalk dining"'
+  # Wikipédia: título exato do verbete na pt.wikipedia (não é busca).
+  wikipedia:
+    - Food truck
+    - Comida de rua
+fontes: [mediacloud, openalex, queridodiario, rss, wikipedia]

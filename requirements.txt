@@ -1,0 +1,4 @@
+# API — é o que a Vercel instala para a função Python (api/index.py).
+# Deliberadamente enxuto: a API lê e grava no Postgres, não coleta nem chama IA.
+fastapi>=0.115
+psycopg[binary]>=3.2

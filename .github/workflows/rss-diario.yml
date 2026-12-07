@@ -1,0 +1,30 @@
+# Todo dia: acrescenta os itens novos dos feeds RSS ao acervo e versiona.
+# O RSS só mostra os últimos itens; o acervo no git é a memória da fonte.
+name: rss-diario
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 06:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acumular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-pipeline.txt
+      - run: python -u -m radar.pipeline acumular-rss
+      - name: versionar o acervo
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/raw/rss/acervo.jsonl
+          git diff --cached --quiet || git commit -m "rss: acervo $(date -u +%F)"
+          git push
