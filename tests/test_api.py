@@ -12,7 +12,6 @@ from radar.db.repositorio import RepositorioArquivo
 def cliente(exemplo, tmp_path, monkeypatch):
     monkeypatch.setattr(config, "ARQUIVO_RADAR", tmp_path / "radar.json")
     monkeypatch.setattr(config, "ARQUIVO_ACOES", tmp_path / "acoes.json")
-    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("RADAR_TOKEN_ESCRITA", raising=False)
     exemplo.pop("acoes")
     RepositorioArquivo().publicar(exemplo)

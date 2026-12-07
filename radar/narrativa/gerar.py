@@ -114,7 +114,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(saida, ensure_ascii=False, indent=2))
         else:
             (config.DIR_NARRATIVA / f"{t['id']}.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
-    return 1 if bloqueadas else 0
+    # 3 (não 1) para o GitHub Actions separar "a validação barrou alguma tendência",
+    # que é esperado, de um erro de verdade (exceção sai com 1).
+    return 3 if bloqueadas else 0
 
 
 if __name__ == "__main__":

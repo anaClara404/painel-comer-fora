@@ -37,10 +37,17 @@ jobs:
           key: ia1-${{ github.run_id }}
           restore-keys: ia1-
       - name: rodada
-        # Saída 1 = alguma tendência bloqueada pela validação da IA #2. A rodada
-        # publica mesmo assim (bloqueadas ficam fora do painel e aparecem em
-        # /api/health); o job fica vermelho para alguém olhar.
-        run: python -m radar.pipeline tudo
+        # Saída 3 = alguma tendência bloqueada pela validação da IA #2. É esperado
+        # (jantar_mais_cedo fica bloqueada de propósito): a rodada publica mesmo
+        # assim e o job fica verde, com um aviso. Qualquer outra saída é erro.
+        run: |
+          rc=0
+          python -m radar.pipeline tudo || rc=$?
+          if [ "$rc" = "3" ]; then
+            echo "::warning::Tendência(s) bloqueada(s) pela validação da IA #2 — publicado sem elas."
+          elif [ "$rc" != "0" ]; then
+            exit "$rc"
+          fi
       - name: versionar o acervo de RSS
         if: always()
         run: |
