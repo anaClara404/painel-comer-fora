@@ -85,7 +85,7 @@ Testes: `python -m pytest -q`
 | Mês parcial parecer queda | janela só com meses fechados |
 | Falha de API parecer queda | mês sem dado é `None`, nunca zero |
 | Radar encolher em silêncio | tendência reprovada fica `bloqueado` e aparece em `/api/health` |
-| Spam no link público | `RADAR_TOKEN_ESCRITA` nos POST (proteção de demo, não autenticação) |
+| Spam no link público | o link é aberto de propósito (o case pede que qualquer pessoa use do começo ao fim); `RADAR_TOKEN_ESCRITA`, se definida, passa a exigir um código para gravar e excluir (não é autenticação) |
 | Tamanho enviesado por fonte única | Tamanho é relativo por fonte; tendência que é a única numa fonte ganha 100 nela — limitação conhecida |
 | RSS sem passado | acervo diário versionado; a série RSS começa no primeiro dia de coleta |
 

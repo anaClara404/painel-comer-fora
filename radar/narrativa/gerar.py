@@ -11,8 +11,8 @@ Entrada
 Saída
     data/narrativa/<id>.json    {status, jogadas, evidencias, erros, versao_prompt, modelo, uso}
 
-Fluxo: gera → valida → se falhar, devolve os erros ao modelo UMA vez → valida
-de novo → se ainda falhar, grava `status: bloqueado` com os erros. Sinal
+Fluxo: gera → valida → se falhar, devolve os erros ao modelo (até
+MAX_CORRECOES vezes) → se ainda falhar, grava `status: bloqueado` com os erros. Sinal
 bloqueado não é publicado; aparece na contagem de /api/health.
 """
 
@@ -31,6 +31,7 @@ from radar.narrativa.validar import validar
 from radar.tendencias import carregar_tendencias
 
 MAX_EVIDENCIAS = 15
+MAX_CORRECOES = 2
 
 
 def _evidencias(tid: str) -> list[dict]:
@@ -75,7 +76,11 @@ def gerar_uma(tendencia: dict) -> dict:
     jogadas, cru = gerar_estruturado(modelo_id=modelo_id, sistema=SISTEMA, conversa=conversa, schema=JogadasComerFora, uso=uso)
     erros = validar(jogadas, por_id, entrada)
 
-    if erros:  # uma rodada de correção
+    # Até MAX_CORRECOES rodadas. Com uma só, um campo 8 caracteres acima do
+    # limite na correção bastava para bloquear a tendência inteira (pet, 07/12).
+    for _ in range(MAX_CORRECOES):
+        if not erros:
+            break
         conversa.modelo(cru)
         conversa.usuario(montar_correcao(erros))
         jogadas, cru = gerar_estruturado(modelo_id=modelo_id, sistema=SISTEMA, conversa=conversa, schema=JogadasComerFora, uso=uso)

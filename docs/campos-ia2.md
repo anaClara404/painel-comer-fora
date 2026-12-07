@@ -10,7 +10,7 @@ A IA #2 recebe **uma tendência** (nome, descrição, Tamanho, Aceleração) e a
 | `briefing_comer_fora.md` | o que é o produto, a jornada, quem lê, o que é um bom experimento |
 | `prompt.py` | instrução de sistema + montagem da entrada; `VERSAO_PROMPT` |
 | `validar.py` | as 8 regras que o schema não garante |
-| `gerar.py` | gera → valida → corrige uma vez → aprova ou bloqueia |
+| `gerar.py` | gera → valida → corrige até 2 vezes → aprova ou bloqueia |
 
 ## Os campos
 
@@ -59,8 +59,8 @@ O vocabulário fechado (etapas, funcionalidades, decisões) aparece igual em
 | R8 confiança | "alta" com uma fonte só é excesso de confiança |
 
 Se a primeira resposta falha, os erros voltam ao modelo **como estão escritos**
-(por isso estão em português, no imperativo) e ele tem uma segunda chance.
-Falhou de novo → `status: bloqueado`: a tendência some do painel e aparece em
+(por isso estão em português, no imperativo) e ele tem até duas chances de
+corrigir (`MAX_CORRECOES` em `gerar.py`). Falhou em todas → `status: bloqueado`: a tendência some do painel e aparece em
 `/api/health` com os erros.
 
 ## Por que os limites não estão no schema
