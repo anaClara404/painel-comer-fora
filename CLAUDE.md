@@ -16,13 +16,13 @@ Radar de microtendências sociais e alimentares do **Brasil**. A IA #2 traduz ca
 
 ## Estado em 07/12/2026
 
-Funcionando e testado (27 testes): coleta real do IBGE/SIDRA (IPCA + PMS volume de alimentação, tabela 8688), OpenAlex, Querido Diário, RSS, MediaCloud (coleções `34412257` Brazil - National e `38379250` Brazil - State & Local) e Wikipédia (pageviews dos verbetes em `termos.wikipedia`); IA #1 e IA #2 rodaram de verdade no DeepSeek (rodada completa custou ~US$ 0,02; o saldo é curto, ~US$ 2, então rodar a IA com parcimônia); API em modo arquivo servindo dado real.
+Funcionando e testado (32 testes): coleta real do IBGE/SIDRA (IPCA + PMS volume de alimentação, tabela 8688), OpenAlex (com resumo), Querido Diário, RSS, MediaCloud (coleções `34412257` e `38379250`, `language:pt`, trecho da matéria baixado por `radar/collectors/trecho.py` porque o plano grátis não dá o texto) e Wikipédia (pageviews de `termos.wikipedia`). IA #1 e IA #2 rodam no DeepSeek; saldo curto (~US$ 1,92), cada rodada completa custa poucos centavos — rodar a IA com parcimônia.
 
-Resultado da primeira rodada: só `comer_sozinho` publicou. `comer_na_rua` (2 evidências) e `jantar_mais_cedo` (0) foram bloqueadas por falta de evidência: o MediaCloud casa o termo no corpo da matéria, mas a IA #1 só vê o título; o OpenAlex traz ciência do mundo todo.
+Última rodada: `comer_na_rua` e `comer_sozinho` publicadas; `jantar_mais_cedo` bloqueada (1 evidência: a imprensa BR fala de jantar cedo como conselho de saúde, não como mudança de comportamento). "happy hour" saiu dos termos: era 97% das matérias e media outra coisa.
 
 Ainda falta:
-1. Melhorar a evidência das tendências bloqueadas (ver acima).
-2. Primeiro commit + GitHub, deploy na Vercel + Neon + Actions.
+1. Decidir o que fazer com `jantar_mais_cedo` (manter bloqueada como demonstração do validador, ou trocar a tendência) e com o Querido Diário (só mede `comer_na_rua`, então leva Tamanho 100 sempre).
+2. Deploy na Vercel + Neon + Actions (o código já está num repositório público).
 3. Slide de processo do case.
 
 Limitação conhecida: quando uma tendência é a única medida numa fonte, ela leva Tamanho 100 nessa fonte.

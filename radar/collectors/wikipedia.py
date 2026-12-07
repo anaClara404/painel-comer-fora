@@ -2,7 +2,7 @@
 Wikipédia em português — visualizações mensais de verbetes. Sem chave.
 
 Mede INTERESSE do público: quantas vezes por mês alguém abriu o verbete
-"Food truck" ou "Happy hour" na pt.wikipedia. Não tem documento citável, então
+"Food truck" ou "Comida de rua" na pt.wikipedia. Não tem documento citável, então
 não vira evidência para a IA, só entra na série (Tamanho e Aceleração).
 
 Os verbetes vêm do YAML da tendência, em `termos.wikipedia` (título exato do

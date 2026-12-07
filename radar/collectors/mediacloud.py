@@ -11,6 +11,10 @@ mês. Contagem pura subiria junto com a própria coleção.
 
 Uma chamada `story_count_over_time` devolve a série diária da janela inteira;
 agregamos por mês aqui (soma das contagens / soma dos totais).
+
+Documentos: o plano grátis devolve só título e veículo, mas o termo costuma
+estar no corpo da matéria. `trecho.py` abre cada página e recorta o pedaço em
+volta do termo — é isso que a IA #1 lê para decidir se é evidência.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from collections import defaultdict
 
 from radar import config
 from radar.collectors.base import Coleta, Documento
+from radar.collectors.trecho import trechos
 from radar.tendencias import termos_para
 
 FONTE = "mediacloud"
@@ -46,7 +51,10 @@ def _colecoes() -> list[int]:
 
 def coletar(tendencia: dict, meses: list[str]) -> Coleta:
     api, colecoes = _api(), _colecoes()
-    busca = " OR ".join(termos_para(tendencia, FONTE))
+    termos = termos_para(tendencia, FONTE)
+    # language:pt tira matérias em inglês que as coleções BR também indexam
+    # ("solo dining", "early bird"); conferido em 07/12/2026 (1118 → 911 em jantar_mais_cedo).
+    busca = f"({' OR '.join(termos)}) AND language:pt"
     inicio, _ = config.limites_do_mes(meses[0])
     _, fim = config.limites_do_mes(meses[-1])
 
@@ -71,11 +79,13 @@ def coletar(tendencia: dict, meses: list[str]) -> Coleta:
         # Os mais recentes primeiro: evidência fresca vale mais para "o que fazer agora".
         recente = max(inicio, fim - dt.timedelta(days=120))
         historias, _ = api.story_list(busca, recente, fim, collection_ids=colecoes, page_size=DOCS_POR_TENDENCIA)
-        for h in historias:
+        textos = trechos([h.get("url") or "" for h in historias], termos)
+        for h, texto in zip(historias, textos):
+            veiculo = h.get("media_name") or ""
             docs.append(Documento(
                 fonte=FONTE, tendencia=tendencia["id"], titulo=h.get("title") or "",
                 url=h.get("url") or "", data=str(h.get("publish_date") or "")[:10],
-                trecho=h.get("media_name") or "",
+                trecho=f"{veiculo}: {texto}" if texto else veiculo,
             ))
     except Exception as e:
         print(f"  [{FONTE}] {tendencia['id']} documentos: falhou ({e})", flush=True)

@@ -26,7 +26,7 @@ from radar.collectors.base import ler_coleta
 from radar.llm.deepseek import Conversa, Uso, gerar_estruturado, modelo
 from radar.tendencias import carregar_tendencias
 
-VERSAO_RUBRICA = "2026-12-05.1"
+VERSAO_RUBRICA = "2026-12-07.1"
 LOTE = 20
 
 SISTEMA = """\
@@ -34,8 +34,14 @@ Você filtra documentos para um radar de tendências de comportamento alimentar 
 social no Brasil, usado pelo time de produto do iFood Comer Fora (reserva de
 mesa, fila, promoções para quem sai para comer).
 
+Cada documento vem com título e um trecho: o pedaço do texto onde o termo de
+busca aparece (notícias), o resumo (artigos científicos) ou o resumo do feed.
+"[resumo da página]" indica que só havia a descrição da página. Julgue pelo
+título E pelo trecho.
+
 Para cada documento, decida se ele é EVIDÊNCIA da tendência descrita: relata,
-mede ou discute o comportamento. Citar a palavra não basta.
+mede ou discute o comportamento. Citar a palavra não basta — anúncio de bar que
+menciona "happy hour" não é evidência de que as pessoas estão jantando mais cedo.
 
 nota: 0 = não tem relação; 1 = tangencial; 2 = evidência; 3 = evidência forte
 (dado, pesquisa, mudança concreta de comportamento ou de regra).
@@ -76,7 +82,7 @@ def classificar(tendencia: dict, uso: Uso) -> list[dict]:
 
     for i in range(0, len(pendentes), LOTE):
         lote = pendentes[i : i + LOTE]
-        lista = "\n".join(f"[{d['id']}] ({d['fonte']}, {d['data']}) {d['titulo']} — {d.get('trecho', '')[:300]}" for d in lote)
+        lista = "\n".join(f"[{d['id']}] ({d['fonte']}, {d['data']}) {d['titulo']} — {d.get('trecho', '')[:600]}" for d in lote)
         conversa = Conversa()
         conversa.usuario(f"Tendência: {tendencia['nome']}\n{tendencia['descricao']}\n\nDocumentos:\n{lista}")
         resultado, _ = gerar_estruturado(modelo_id=modelo_id, sistema=SISTEMA, conversa=conversa, schema=Lote, uso=uso, temperatura=0)

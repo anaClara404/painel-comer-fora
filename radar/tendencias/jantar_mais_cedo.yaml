@@ -8,18 +8,17 @@ por_que_importa: >
   O fim de tarde é horário ocioso para muitos restaurantes. Se a demanda está
   migrando para lá, há espaço para reserva e promoção em horário que hoje sobra.
 termos:
+  # Fora de propósito: "happy hour" (97% das matérias no MediaCloud em 07/12/2026 —
+  # mede a popularidade do happy hour, não a mudança de horário) e "early bird"
+  # (promoção de ingresso). Volume baixo e honesto > volume alto que mede outra coisa.
   padrao:
     - '"jantar mais cedo"'
     - '"jantar cedo"'
-    - '"happy hour"'
-    - '"early dinner"'
-    - '"early bird"'
+    - '"horário do jantar"'
+    - '"comer mais cedo"'
   openalex:
     - '"early dinner"'
     - '"dinner time"'
     - '"meal timing"'
     - '"horário das refeições"'
-  # Wikipédia: título exato do verbete na pt.wikipedia (não é busca).
-  wikipedia:
-    - Happy hour
-fontes: [mediacloud, openalex, rss, wikipedia]
+fontes: [mediacloud, openalex, rss]

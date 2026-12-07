@@ -29,6 +29,15 @@ def _busca(tendencia: dict) -> str:
     return " OR ".join(t.replace(",", " ") for t in termos_para(tendencia, FONTE))
 
 
+def resumo(indice: dict | None, limite: int = 600) -> str:
+    """O OpenAlex guarda o resumo como índice invertido {palavra: [posições]}; remonta o texto."""
+    if not indice:
+        return ""
+    posicoes = {p: palavra for palavra, ps in indice.items() for p in ps}
+    texto = " ".join(posicoes[p] for p in sorted(posicoes))
+    return texto[:limite] + ("…" if len(texto) > limite else "")
+
+
 def _params(filtro: str, **extra) -> dict:
     p = {"filter": filtro, **extra}
     if chave := os.getenv("OPENALEX_API_KEY"):
@@ -64,7 +73,7 @@ def coletar(tendencia: dict, meses: list[str]) -> Coleta:
             _filtro(busca, inicio, fim),
             per_page=DOCS_POR_TENDENCIA,
             sort="cited_by_count:desc",
-            select="id,doi,title,publication_date",
+            select="id,doi,title,publication_date,abstract_inverted_index",
         ))
         for w in dados.get("results", []):
             if not w.get("title"):
@@ -72,6 +81,7 @@ def coletar(tendencia: dict, meses: list[str]) -> Coleta:
             docs.append(Documento(
                 fonte=FONTE, tendencia=tendencia["id"], titulo=w["title"],
                 url=w.get("doi") or w["id"], data=w.get("publication_date") or "",
+                trecho=resumo(w.get("abstract_inverted_index")),
             ))
     except Exception as e:
         print(f"  [{FONTE}] {tendencia['id']} documentos: falhou ({e})", flush=True)

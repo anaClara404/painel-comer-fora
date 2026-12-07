@@ -97,5 +97,5 @@ Testes: `python -m pytest -q`
 | OpenAlex | publicações científicas | opcional |
 | Querido Diário | atos municipais (food truck, mesas na calçada) | não |
 | RSS (Folha, g1, Veja SP, CNN Brasil, Exame, Mercado & Consumo) | imprensa BR | não |
-| Wikipédia (pt) | visualizações mensais de verbetes (Food truck, Comida de rua, Happy hour); só série, sem evidência | não |
+| Wikipédia (pt) | visualizações mensais de verbetes (Food truck, Comida de rua); só série, sem evidência | não |
 | IBGE SIDRA | IPCA de alimentação fora do domicílio (preço) e PMS, volume dos serviços de alimentação | não |
