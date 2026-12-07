@@ -32,7 +32,6 @@ export const NIVEL = { alta: 'Alta', media: 'Média', baixa: 'Baixa', alto: 'Alt
 export const FONTES = {
   mediacloud: 'Imprensa BR (MediaCloud)',
   openalex: 'Ciência (OpenAlex)',
-  queridodiario: 'Diários oficiais (Querido Diário)',
   rss: 'Imprensa BR (RSS)',
   wikipedia: 'Interesse do público (Wikipédia)',
 };

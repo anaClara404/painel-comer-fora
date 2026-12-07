@@ -37,3 +37,18 @@ def test_resumo_openalex_remonta_indice_invertido():
     assert resumo({"comer": [1], "Pessoas": [0], "sozinhas.": [2]}) == "Pessoas comer sozinhas."
     assert resumo(None) == ""
     assert resumo({"a": [0], "b": [1]}, limite=1) == "a…"
+
+
+def test_frases_de_termos_booleanos():
+    assert trecho.frases(['"meia porção"']) == ["meia porção"]
+    assert trecho.frases(['("canetas emagrecedoras" OR Mounjaro) AND (restaurante OR cardápio)']) == ["canetas emagrecedoras"]
+    assert trecho.frases(["omakase"]) == ["omakase"]
+    assert trecho.frases(["Mounjaro OR Ozempic"]) == ["Mounjaro", "Ozempic"]
+
+
+def test_corrige_mojibake_e_nao_estraga_texto_bom():
+    from radar.collectors.base import corrigir_texto
+    assert corrigir_texto("GyomÅ\x8d cria experiÃªncia inÃ©dita") == "Gyomō cria experiência inédita"
+    assert corrigir_texto("Ã\u0080 la carte â€” coraÃ§Ã£o") == "À la carte — coração"
+    for bom in ["Comer na rua — calçada", "Ação e preço", "", None]:
+        assert corrigir_texto(bom) == (bom or "")

@@ -1,0 +1,29 @@
+id: experiencia_degustacao
+nome: Menu degustação e experiências com reserva
+descricao: >
+  Cresce a procura por experiências gastronômicas fechadas — menu degustação,
+  omakase, jantar harmonizado, mesa do chef — com lugares limitados e reserva
+  antecipada. Comer fora vira programa com hora marcada, não só refeição.
+por_que_importa: >
+  É a categoria em que a reserva é obrigatória e o no-show sai caro:
+  pré-pagamento, lista de espera e datas especiais são exatamente o que o
+  Comer Fora pode resolver para o restaurante.
+# Medido em 07/12/2026 no MediaCloud: 473 matérias em 12 meses, +35% no
+# 2º semestre já descontado o crescimento da coleção.
+termos:
+  padrao:
+    - '"menu degustação"'
+    - '"menu-degustação"'
+    - 'omakase'
+    - '"jantar harmonizado"'
+    - '"mesa do chef"'
+  openalex:
+    - '"tasting menu"'
+    - '"fine dining"'
+    - '"experiential dining"'
+    - 'omakase'
+  # Wikipédia: título exato do verbete na pt.wikipedia (não é busca).
+  wikipedia:
+    - Menu degustação
+    - Omakase
+fontes: [mediacloud, openalex, rss, wikipedia]

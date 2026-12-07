@@ -50,13 +50,32 @@ def html_para_texto(pagina: str) -> str:
     return _RE_ESPACO.sub(" ", html.unescape(_RE_TAG.sub(" ", sem_lixo))).strip()
 
 
+_OPERADORES = {"and", "or", "not"}
+
+
+def frases(termos: list[str]) -> list[str]:
+    """O que procurar no texto: as frases entre aspas de cada termo e, num termo
+    booleano sem aspas ('Mounjaro OR Ozempic'), as palavras fora os operadores."""
+    saida = []
+    for t in termos:
+        aspas = re.findall(r'"([^"]+)"', t)
+        soltas = re.sub(r'"[^"]*"', " ", t)
+        palavras = [w for w in re.findall(r"[\w'-]+", soltas) if w.lower() not in _OPERADORES]
+        if aspas:
+            # Num termo booleano, palavra solta costuma ser contexto ("restaurante"): não ancora o recorte.
+            saida += aspas
+        else:
+            saida += palavras
+    return saida
+
+
 def recortar(pagina: str, termos: list[str]) -> str:
     """Janela em volta do primeiro termo encontrado; senão a meta description; senão ''."""
     texto = html_para_texto(pagina)
     # Busca sem acento e sem caixa, mas recorta do texto original. NFD muda o
     # comprimento, então a busca é feita numa versão com o mesmo tamanho.
     plano = "".join((_sem_acento(c) or " ")[:1] for c in texto)
-    posicoes = [p for t in termos if (p := plano.find(_sem_acento(t.strip('"')))) >= 0]
+    posicoes = [p for f in frases(termos) if (p := plano.find(_sem_acento(f))) >= 0]
     if posicoes:
         p = min(posicoes)
         ini, fim = max(0, p - JANELA), min(len(texto), p + JANELA)

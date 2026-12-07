@@ -6,19 +6,12 @@ descricao: >
   prefeituras. Comer fora passa a ser também ocupar a rua.
 por_que_importa: >
   Restaurante com mesa na calçada ganha lugares sem reformar o salão, e feiras
-  e food trucks são restaurantes que ainda não estão no Comer Fora. Os diários
-  oficiais mostram onde as prefeituras estão liberando isso — antes da mídia.
+  e food trucks são restaurantes que ainda não estão no Comer Fora.
 termos:
   padrao:
     - '"mesas na calçada"'
     - '"food truck"'
     - '"feira gastronômica"'
-    - '"parklet"'
-  # Diário oficial: linguagem de ato administrativo, não de matéria.
-  queridodiario:
-    - '"food truck"'
-    - '"feira gastronômica"'
-    - '"mesas e cadeiras" "passeio público"'
     - '"parklet"'
   openalex:
     - '"street food"'
@@ -29,4 +22,4 @@ termos:
   wikipedia:
     - Food truck
     - Comida de rua
-fontes: [mediacloud, openalex, queridodiario, rss, wikipedia]
+fontes: [mediacloud, openalex, rss, wikipedia]

@@ -4,33 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Radar Comer Fora — microtendências para o time de produto</title>
+  <link rel="icon" type="image/png" href="img/ifood-sorriso.png">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <header class="topo">
-    <div>
-      <p class="selo">Protótipo · case AI Builder · dados públicos</p>
-      <h1>Radar Comer Fora</h1>
-      <p class="sub">Microtendências sociais e alimentares do Brasil, traduzidas em jogadas para o Comer Fora.</p>
-    </div>
-    <div id="contexto" class="contexto"></div>
+  <header class="barra">
+    <a class="barra-marca" href="index.html">
+      <img src="img/ifood-logo-branca.png" alt="iFood" class="barra-logo">
+      <span class="barra-produto">Comer Fora</span>
+    </a>
   </header>
 
   <main>
-    <section aria-labelledby="t-painel">
-      <h2 id="t-painel">Decisões do time</h2>
-      <div id="painel" class="painel"></div>
+    <!-- Mesma linguagem do detalhe: hero vermelho, seções com faixa, cartões com pílula. -->
+    <section class="hero hero-home">
+      <div class="hero-texto">
+        <h1>Radar de microtendências</h1>
+        <p class="hero-desc">Microtendências sociais e alimentares do Brasil, traduzidas em jogadas para o Comer Fora.</p>
+        <p class="hero-meta" id="hero-meta"></p>
+      </div>
+      <div id="contexto" class="ctx" aria-label="Contexto do mercado"></div>
     </section>
 
-    <section aria-labelledby="t-matriz">
-      <h2 id="t-matriz">Matriz: o que está grande × o que está acelerando</h2>
-      <div id="matriz" class="matriz"></div>
-    </section>
+    <details class="secao" open>
+      <summary class="secao-cab"><span>Decisões do time</span><span class="secao-seta" aria-hidden="true"></span></summary>
+      <div class="secao-corpo" id="painel"></div>
+    </details>
 
-    <section aria-labelledby="t-lista">
-      <h2 id="t-lista">Tendências</h2>
-      <div id="lista"></div>
-    </section>
+    <details class="secao" open>
+      <summary class="secao-cab"><span>Matriz: o que está grande × o que está acelerando</span><span class="secao-seta" aria-hidden="true"></span></summary>
+      <div class="secao-corpo">
+        <div id="filtro" class="filtro"></div>
+        <div id="matriz" class="matriz"></div>
+      </div>
+    </details>
+
+    <details class="secao" open>
+      <summary class="secao-cab"><span>Tendências</span><span class="secao-n" id="n-tendencias" hidden></span><span class="secao-seta" aria-hidden="true"></span></summary>
+      <div class="secao-corpo secao-livre" id="lista"></div>
+    </details>
   </main>
 
   <footer class="rodape" id="rodape"></footer>

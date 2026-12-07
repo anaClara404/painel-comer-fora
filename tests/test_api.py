@@ -63,3 +63,24 @@ def test_token_de_escrita(cliente, monkeypatch):
     assert cliente.post("/api/tendencias/comer_sozinho/acoes", json={"decisao": "testar"}).status_code == 401
     ok = cliente.post("/api/tendencias/comer_sozinho/acoes", json={"decisao": "testar"}, headers={"X-Radar-Token": "segredo"})
     assert ok.status_code == 201
+
+
+def test_excluir_decisao_leva_os_resultados_e_volta_a_anterior(cliente):
+    primeira = cliente.post("/api/tendencias/comer_sozinho/acoes", json={"decisao": "acompanhar"}).json()
+    segunda = cliente.post("/api/tendencias/comer_sozinho/acoes", json={"decisao": "testar", "experimento": 0}).json()
+    cliente.post(f"/api/acoes/{segunda['id']}/resultados", json={"metrica": "Reservas", "valor_antes": 1, "valor_depois": 2})
+
+    assert cliente.delete(f"/api/acoes/{segunda['id']}").status_code == 204
+    detalhe = cliente.get("/api/tendencias/comer_sozinho").json()
+    assert [a["id"] for a in detalhe["acoes"]] == [primeira["id"]]
+    item = next(t for t in cliente.get("/api/tendencias").json() if t["id"] == "comer_sozinho")
+    assert item["decisao_atual"]["decisao"] == "acompanhar"
+    assert cliente.get("/api/painel").json()["em_teste"] == []
+    assert cliente.delete(f"/api/acoes/{segunda['id']}").status_code == 404
+
+
+def test_excluir_exige_token(cliente, monkeypatch):
+    acao = cliente.post("/api/tendencias/comer_sozinho/acoes", json={"decisao": "descartar"}).json()
+    monkeypatch.setenv("RADAR_TOKEN_ESCRITA", "segredo")
+    assert cliente.delete(f"/api/acoes/{acao['id']}").status_code == 401
+    assert cliente.delete(f"/api/acoes/{acao['id']}", headers={"X-Radar-Token": "segredo"}).status_code == 204

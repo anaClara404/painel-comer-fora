@@ -9,7 +9,7 @@ e devolve uma série mensal (`serie`, mês -> valor) e, quando a fonte tem
 documento citável, os `documentos` que viram candidatos a evidência.
 
 `unidade` diz o que o número da série significa:
-    contagem       documentos no mês (OpenAlex, Querido Diário, RSS)
+    contagem       documentos no mês (OpenAlex, RSS)
     visualizacoes  visitas a verbetes no mês (Wikipédia)
     share          fração dos documentos da coleção no mês (MediaCloud) — corrige
                    o crescimento da própria coleção, que contagem não corrige
@@ -23,6 +23,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -30,6 +31,29 @@ from typing import Any
 from radar import config
 
 USER_AGENT = "radar-comer-fora/0.1 (prototipo de case; dados publicos)"
+
+# Mojibake: texto UTF-8 que alguém leu como Latin-1/cp1252 ("experiÃªncia",
+# "GyomÅ"). O MediaCloud devolve parte dos títulos assim. Só mexe quando
+# vê o padrão e quando desfazer dá UTF-8 válido; senão devolve o original.
+_RE_MOJIBAKE = re.compile("[ÃÂÅÄÆ][-¿ŒœŠšŸŽžƒˆ˜–-…‰‹›€™]")
+
+
+def corrigir_texto(texto: str | None) -> str:
+    if not texto or not _RE_MOJIBAKE.search(texto):
+        return texto or ""
+    bruto = bytearray()
+    for c in texto:
+        if ord(c) < 256:
+            bruto.append(ord(c))
+        else:
+            try:
+                bruto += c.encode("cp1252")
+            except UnicodeEncodeError:
+                return texto  # caractere que não veio de cp1252: não é mojibake
+    try:
+        return bruto.decode("utf-8")
+    except UnicodeDecodeError:
+        return texto
 
 
 @dataclass
@@ -46,6 +70,8 @@ class Documento:
     id: str = field(default="")
 
     def __post_init__(self) -> None:
+        self.titulo = corrigir_texto(self.titulo)
+        self.trecho = corrigir_texto(self.trecho)
         if not self.id:
             self.id = hashlib.sha1(f"{self.fonte}|{self.url}".encode()).hexdigest()[:12]
 

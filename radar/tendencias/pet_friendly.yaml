@@ -1,0 +1,27 @@
+id: pet_friendly
+nome: Sair para comer com o pet
+descricao: >
+  Bares, cafés e restaurantes passam a aceitar e a atrair quem sai com o
+  cachorro: área pet, água e petiscos, até cardápio para o animal. Sair para
+  comer passa a incluir o pet.
+por_que_importa: >
+  "Aceita pet" decide a escolha do lugar e hoje o usuário só descobre ligando
+  ou chegando na porta: é filtro de descoberta e informação de chegada.
+# Medido em 07/12/2026 no MediaCloud: 416 matérias em 12 meses, +24% no
+# 2º semestre já descontado o crescimento da coleção.
+termos:
+  # "pet friendly" sozinho pega hotel e condomínio: sempre amarrado a comer fora.
+  padrao:
+    - '"restaurante pet friendly"'
+    - '"restaurantes pet friendly"'
+    - '"bar pet friendly"'
+    - '"café pet friendly"'
+    - '"cardápio pet"'
+  mediacloud:
+    - '"pet friendly" AND (restaurante OR restaurantes OR bar OR bares OR cafeteria OR gastronomia)'
+    - '"cardápio pet"'
+  openalex:
+    - '("pet-friendly" AND restaurant)'
+    - '("dog-friendly" AND restaurant)'
+    - '("pet-friendly" AND hospitality)'
+fontes: [mediacloud, openalex, rss]

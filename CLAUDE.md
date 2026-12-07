@@ -9,21 +9,22 @@ Radar de microtendências sociais e alimentares do **Brasil**. A IA #2 traduz ca
 ## Regras que não mudam
 
 - **Escrito do zero.** Não copiar código, prompts, briefing ou dados do `radar-do-futuro-back`: aquele é um produto da Orbit para a Ambev.
-- **Nada de dado interno do iFood nem dado pessoal** (regra do case). Por isso o Querido Diário entra só como contagem, porque os diários trazem nome e CPF, e o validador da IA #2 barra números que não estão nas evidências.
+- **Nada de dado interno do iFood nem dado pessoal** (regra do case). Por isso o Querido Diário saiu (diários trazem nome e CPF; não podem ir para a IA, e sem a IA filtrar a contagem era ruído), o trecho de matéria só vai para a IA e nunca é publicado, e o validador da IA #2 barra números que não estão nas evidências.
 - **Deploy grátis, sem o GCP da empresa:** front + FastAPI na Vercel, Postgres no Neon, pipeline no GitHub Actions.
 - **IA:** DeepSeek nas duas etapas (`radar/llm/deepseek.py`, API compatível com OpenAI, modo JSON + validação pydantic). IA #1 usa `deepseek-flash`, IA #2 `deepseek-v4-pro`. Os ids dos modelos ficam no `.env`.
 - **Mês sem dado é `None`, nunca zero.** A janela de tempo só usa meses fechados.
 
 ## Estado em 07/12/2026
 
-Funcionando e testado (32 testes): coleta real do IBGE/SIDRA (IPCA + PMS volume de alimentação, tabela 8688), OpenAlex (com resumo), Querido Diário, RSS, MediaCloud (coleções `34412257` e `38379250`, `language:pt`, trecho da matéria baixado por `radar/collectors/trecho.py` porque o plano grátis não dá o texto) e Wikipédia (pageviews de `termos.wikipedia`). IA #1 e IA #2 rodam no DeepSeek; saldo curto (~US$ 1,92), cada rodada completa custa poucos centavos — rodar a IA com parcimônia.
+Funcionando e testado: coleta real do IBGE/SIDRA (IPCA + PMS volume de alimentação, tabela 8688), OpenAlex (com resumo), RSS, MediaCloud (coleções `34412257` e `38379250`, `language:pt`, trecho da matéria baixado por `radar/collectors/trecho.py` porque o plano grátis não dá o texto) e Wikipédia (pageviews de `termos.wikipedia`). Querido Diário removido (só contagem, sem filtro da IA, só media uma tendência). IA #1 e IA #2 rodam no DeepSeek; saldo curto (~US$ 1,79), cada rodada completa custa poucos centavos — rodar a IA com parcimônia e, na IA #2, só nas tendências que mudaram (`--tendencia`).
 
-Última rodada: `comer_na_rua` e `comer_sozinho` publicadas; `jantar_mais_cedo` bloqueada (1 evidência: a imprensa BR fala de jantar cedo como conselho de saúde, não como mudança de comportamento). "happy hour" saiu dos termos: era 97% das matérias e media outra coisa.
+6 tendências; 5 publicadas (`comer_na_rua`, `comer_sozinho`, `porcoes_menores`, `experiencia_degustacao`, `pet_friendly`). `jantar_mais_cedo` fica bloqueada de propósito (decisão da usuária): demonstra o validador recusando tendência sem evidência. As três novas foram escolhidas medindo 15 candidatas no MediaCloud em 07/12 (ver comentário no topo de cada YAML).
+
+O front mostra o motivo quando não há dado (API fora, radar não publicado, tudo bloqueado) e lista as bloqueadas abaixo da tabela. Abrir sempre por `uvicorn radar.api.app:app` → http://localhost:8000; abrir o HTML direto ou pelo Live Server não tem API.
 
 Ainda falta:
-1. Decidir o que fazer com `jantar_mais_cedo` (manter bloqueada como demonstração do validador, ou trocar a tendência) e com o Querido Diário (só mede `comer_na_rua`, então leva Tamanho 100 sempre).
-2. Deploy na Vercel + Neon + Actions (o código já está num repositório público).
-3. Slide de processo do case.
+1. Deploy na Vercel + Neon + Actions (código em github.com/anaClara404/painel-comer-fora). Sem `DATABASE_URL`, a Vercel não tem `data/` e o painel fica vazio.
+2. Slide de processo do case.
 
 Limitação conhecida: quando uma tendência é a única medida numa fonte, ela leva Tamanho 100 nessa fonte.
 

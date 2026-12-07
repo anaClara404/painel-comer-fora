@@ -30,6 +30,7 @@ class Repositorio(Protocol):
     def acoes(self, tendencia_id: str | None = None) -> list[dict]: ...
     def registrar_acao(self, tendencia_id: str, decisao: str, experimento: int | None, comentario: str, responsavel: str) -> dict: ...
     def registrar_resultado(self, acao_id: int, metrica: str, valor_antes: float | None, valor_depois: float | None, observacao: str) -> dict: ...
+    def excluir_acao(self, acao_id: int) -> None: ...
     def publicar(self, radar: dict) -> None: ...
 
 
@@ -92,6 +93,15 @@ class RepositorioArquivo:
         dados["resultados"].append(res)
         self._gravar_acoes(dados)
         return res
+
+    def excluir_acao(self, acao_id: int) -> None:
+        """Apaga a decisão e os resultados dela. A vigente passa a ser a anterior."""
+        dados = self._acoes_cru()
+        if not any(a["id"] == acao_id for a in dados["acoes"]):
+            raise KeyError(acao_id)
+        dados["acoes"] = [a for a in dados["acoes"] if a["id"] != acao_id]
+        dados["resultados"] = [r for r in dados["resultados"] if r["acao_id"] != acao_id]
+        self._gravar_acoes(dados)
 
     def publicar(self, radar: dict) -> None:
         config.ARQUIVO_RADAR.parent.mkdir(parents=True, exist_ok=True)
@@ -162,6 +172,13 @@ class RepositorioPostgres:
         except psycopg.errors.ForeignKeyViolation as e:
             raise KeyError(acao_id) from e
         return self._iso(linha)
+
+    def excluir_acao(self, acao_id: int) -> None:
+        # Resultados primeiro (chave estrangeira), na mesma transação: ou some tudo, ou nada.
+        with self._con() as c, c.transaction():
+            c.execute("delete from resultados where acao_id = %s", (acao_id,))
+            if c.execute("delete from acoes where id = %s returning id", (acao_id,)).fetchone() is None:
+                raise KeyError(acao_id)
 
     def publicar(self, radar: dict) -> None:
         from psycopg.types.json import Jsonb

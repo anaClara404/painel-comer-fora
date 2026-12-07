@@ -6,6 +6,7 @@ API do Radar Comer Fora.
     GET  /api/tendencias/{id}               tendência inteira + histórico de decisões
     POST /api/tendencias/{id}/acoes         registra decisão: testar | acompanhar | descartar
     POST /api/acoes/{id}/resultados         registra o resultado de um experimento
+    DELETE /api/acoes/{id}                  exclui uma decisão (e os resultados dela)
     GET  /api/painel                        decisões vigentes, experimentos em teste, contexto (IPCA, PMS)
 
 Escrita: se `RADAR_TOKEN_ESCRITA` estiver definido, os POST exigem o header
@@ -31,7 +32,7 @@ from radar.db.repositorio import repositorio, resumo
 app = FastAPI(title="Radar Comer Fora", version="0.1.0")
 
 if origens := [o.strip() for o in os.getenv("RADAR_CORS_ORIGENS", "").split(",") if o.strip()]:
-    app.add_middleware(CORSMiddleware, allow_origins=origens, allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Radar-Token"])
+    app.add_middleware(CORSMiddleware, allow_origins=origens, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-Radar-Token"])
 
 
 # --- entrada ---------------------------------------------------------------------
@@ -161,6 +162,16 @@ def novo_resultado(acao_id: int, corpo: NovoResultado, x_radar_token: str | None
     _exigir_token(x_radar_token)
     try:
         return repositorio().registrar_resultado(acao_id, corpo.metrica.strip(), corpo.valor_antes, corpo.valor_depois, corpo.observacao.strip())
+    except KeyError:
+        raise HTTPException(404, "ação não encontrada")
+
+
+@app.delete("/api/acoes/{acao_id}", status_code=204)
+def excluir_acao(acao_id: int, x_radar_token: str | None = Header(default=None)) -> None:
+    # Mesmo código de escrita dos POST: quem pode decidir pode desfazer.
+    _exigir_token(x_radar_token)
+    try:
+        repositorio().excluir_acao(acao_id)
     except KeyError:
         raise HTTPException(404, "ação não encontrada")
 

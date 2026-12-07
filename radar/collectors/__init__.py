@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from importlib import import_module
 
-FONTES = ("mediacloud", "openalex", "queridodiario", "rss", "wikipedia")
+FONTES = ("mediacloud", "openalex", "rss", "wikipedia")
 
 
 def collector(fonte: str):

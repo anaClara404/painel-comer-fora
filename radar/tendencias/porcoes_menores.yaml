@@ -1,0 +1,31 @@
+id: porcoes_menores
+nome: Porções menores — meia porção e o efeito das canetas emagrecedoras
+descricao: >
+  Restaurantes passam a oferecer meia porção, porções individuais e pratos
+  menores, puxados por quem quer comer menos — inclusive quem usa canetas
+  emagrecedoras (Ozempic, Mounjaro) — e por preço: pagar só pelo que vai comer,
+  sem desperdício.
+por_que_importa: >
+  Cliente que come menos derruba o ticket, a menos que o restaurante
+  reprecifique (meia porção, entradas, degustação). Saber quem tem meia porção
+  é descoberta; porção individual em promoção é conversão.
+# Medido em 07/12/2026 no MediaCloud: 1.215 matérias em 12 meses, +32% no
+# 2º semestre já descontado o crescimento da coleção.
+termos:
+  padrao:
+    - '"meia porção"'
+    - '"porções menores"'
+    - '"porção individual"'
+    - '"porções individuais"'
+  # Booleano só no MediaCloud: o RSS casa texto literal e não entende AND/OR.
+  mediacloud:
+    - '"meia porção"'
+    - '"porções menores"'
+    - '"porção individual"'
+    - '"porções individuais"'
+    - '("canetas emagrecedoras" OR Mounjaro OR Ozempic) AND (restaurante OR restaurantes OR cardápio)'
+  openalex:
+    - '("portion size" AND restaurant)'
+    - '("smaller portions" AND restaurant)'
+    - '("GLP-1" AND "food away from home")'
+fontes: [mediacloud, openalex, rss]

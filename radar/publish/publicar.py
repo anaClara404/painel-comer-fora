@@ -11,6 +11,7 @@ Formato (é o contrato com o front — public/js/api.js):
     tendencias: [{
         id, nome, descricao, status ('publicado' | 'bloqueado'),
         tamanho, aceleracao,                 # dimensoes.py
+        por_fonte: {fonte: {tamanho, aceleracao}},   # dimensoes.py, por fonte
         series: {fonte: {unidade, serie}},   # para o gráfico do detalhe
         evidencias: [{id: 'E1', fonte, titulo, url, data}],   # as que a IA #2 leu
         jogadas: {...} | null,               # campos.JogadasComerFora
@@ -30,7 +31,7 @@ import json
 from radar import config
 from radar.classify.relevancia import VERSAO_RUBRICA
 from radar.collectors import FONTES
-from radar.collectors.base import ler_coleta
+from radar.collectors.base import corrigir_texto, ler_coleta
 from radar.db.repositorio import repositorio
 from radar.narrativa.prompt import VERSAO_PROMPT
 from radar.tendencias import carregar_tendencias
@@ -69,7 +70,10 @@ def montar() -> dict:
             "tamanho": dimensoes.get(tid, {}).get("tamanho"),
             "aceleracao": dimensoes.get(tid, {}).get("aceleracao"),
             "series": series,
-            "evidencias": [{k: e.get(k) for k in CAMPOS_EVIDENCIA} for e in narr.get("evidencias", [])],
+            # corrigir_texto: títulos coletados antes da correção de encoding ainda estão nos arquivos.
+            "evidencias": [{**{k: e.get(k) for k in CAMPOS_EVIDENCIA}, "titulo": corrigir_texto(e.get("titulo"))} for e in narr.get("evidencias", [])],
+            # Tamanho e Aceleração de cada fonte (dimensoes.py): os cartões por fonte do detalhe.
+            "por_fonte": dimensoes.get(tid, {}).get("por_fonte", {}),
             "jogadas": narr.get("jogadas") if aprovado else None,
             "erros": narr.get("erros") or ([] if narr else ["IA #2 ainda não rodou"]),
         })
