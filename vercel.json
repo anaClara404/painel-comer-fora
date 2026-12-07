@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!data'",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" }
   ],
