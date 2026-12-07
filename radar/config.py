@@ -40,7 +40,7 @@ ARQUIVO_ACOES = DIR_OUT / "acoes.json"
 DATABASE_URL = os.getenv("DATABASE_URL")  # vazio = modo arquivo (dev local)
 
 # Janela: 12 meses FECHADOS. O mês corrente fica fora — mês parcial parece
-# queda e entraria na Aceleração como sinal (lição do Radar original).
+# queda e entraria na Aceleração como sinal.
 MESES_JANELA = int(os.getenv("RADAR_MESES", "12"))
 
 

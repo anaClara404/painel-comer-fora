@@ -8,9 +8,9 @@ Radar de microtendências sociais e alimentares do **Brasil**. A IA #2 traduz ca
 
 ## Regras que não mudam
 
-- **Escrito do zero.** Não copiar código, prompts, briefing ou dados do `radar-do-futuro-back`: aquele é um produto da Orbit para a Ambev.
+- **Escrito do zero.** Produto original, feito só para este case: não reaproveitar código, prompts ou dados de outros projetos.
 - **Nada de dado interno do iFood nem dado pessoal** (regra do case). Por isso o Querido Diário saiu (diários trazem nome e CPF; não podem ir para a IA, e sem a IA filtrar a contagem era ruído), o trecho de matéria só vai para a IA e nunca é publicado, e o validador da IA #2 barra números que não estão nas evidências.
-- **Deploy grátis, sem o GCP da empresa:** front + FastAPI na Vercel, Postgres no Neon, pipeline no GitHub Actions.
+- **Deploy grátis:** front + FastAPI na Vercel, Postgres no Neon, pipeline no GitHub Actions.
 - **IA:** DeepSeek nas duas etapas (`radar/llm/deepseek.py`, API compatível com OpenAI, modo JSON + validação pydantic). IA #1 usa `deepseek-flash`, IA #2 `deepseek-v4-pro`. Os ids dos modelos ficam no `.env`.
 - **Mês sem dado é `None`, nunca zero.** A janela de tempo só usa meses fechados.
 
@@ -20,11 +20,15 @@ Funcionando e testado: coleta real do IBGE/SIDRA (IPCA + PMS volume de alimenta�
 
 6 tendências; 5 publicadas (`comer_na_rua`, `comer_sozinho`, `porcoes_menores`, `experiencia_degustacao`, `pet_friendly`). `jantar_mais_cedo` fica bloqueada de propósito (decisão da usuária): demonstra o validador recusando tendência sem evidência. As três novas foram escolhidas medindo 15 candidatas no MediaCloud em 07/12 (ver comentário no topo de cada YAML).
 
-O front mostra o motivo quando não há dado (API fora, radar não publicado, tudo bloqueado) e lista as bloqueadas abaixo da tabela. Abrir sempre por `uvicorn radar.api.app:app` → http://localhost:8000; abrir o HTML direto ou pelo Live Server não tem API.
+O front mostra o motivo quando não há dado (API fora, radar não publicado, tudo bloqueado); as bloqueadas aparecem em `/api/health`. Abrir sempre por `uvicorn radar.api.app:app` → http://localhost:8000; abrir o HTML direto ou pelo Live Server não tem API.
 
-Ainda falta:
-1. Deploy na Vercel + Neon + Actions (código em github.com/anaClara404/painel-comer-fora). Sem `DATABASE_URL`, a Vercel não tem `data/` e o painel fica vazio.
-2. Slide de processo do case.
+Deploy feito em 07/12: https://painel-comer-fora.vercel.app (Vercel, preset e pasta fixados no `vercel.json`) + Neon + GitHub Actions (`rss-diario` todo dia, `rodada-semanal` às segundas). O link é aberto de propósito (sem `RADAR_TOKEN_ESCRITA` na Vercel). O robô do RSS faz commits no `main`: `git pull` antes de cada push.
+
+Cuidados:
+- O `.env` local aponta para o Neon de produção. `python -m radar.pipeline publicar` local substitui o que está no site pelos dados de `data/` da máquina.
+- Os testes nunca tocam o banco (fixture autouse em `tests/conftest.py`).
+
+Ainda falta: slide de processo do case (roteiro e guia de estudo foram gerados fora do repositório).
 
 Limitação conhecida: quando uma tendência é a única medida numa fonte, ela leva Tamanho 100 nessa fonte.
 

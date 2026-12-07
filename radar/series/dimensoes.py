@@ -13,9 +13,8 @@ Por fonte f e tendência t, com a série mensal s(t, f):
 Fonte sem dado não entra na média (None ≠ 0). Base anterior zero → aceleração
 da fonte é None (não dá para dividir; "de 0 para 3" não é +∞%).
 
-O Radar original calibra âncoras por ecossistema; aqui o Tamanho é relativo às
-tendências do próprio radar. É mais simples de explicar em 8 minutos e
-suficiente para ordenar prioridade — a limitação vai no slide de riscos.
+O Tamanho é relativo às tendências do próprio radar: simples de explicar e
+suficiente para ordenar prioridade. A limitação vai no slide de riscos.
 
     python -m radar.series.dimensoes
 """
